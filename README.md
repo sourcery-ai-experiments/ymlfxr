@@ -5,13 +5,13 @@
 Rust CLI for formatting YAML 1.2 that passes yamllint
 with its default settings.
 
-## build
+## Build
 
 ```bash
 cargo build --release
 ```
 
-## usage
+## Usage
 
 ```bash
 Parses an input yaml and output v1.2 yaml file
