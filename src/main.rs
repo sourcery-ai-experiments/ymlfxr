@@ -40,7 +40,7 @@ usage:
         .author("Brett Smith <bc.smith@sas.com>")
         .arg(
             Arg::new("inplace")
-                .help("Fix the file in place")
+                .help("Fix the file in place instead of printing it")
                 .short('i')
                 .long("fix")
                 .action(ArgAction::SetTrue),
