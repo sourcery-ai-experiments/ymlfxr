@@ -21,11 +21,11 @@ macro_rules! exit_with_exception {
 }
 
 fn trim_newline(s: &mut String) {
+    if s.ends_with('\r') {
+        s.pop();
+    }
     if s.ends_with('\n') {
         s.pop();
-        if s.ends_with('\r') {
-            s.pop();
-        }
     }
 }
 
