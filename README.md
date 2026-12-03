@@ -2,8 +2,8 @@
 
 ## description
 
-rust cli for formatting yaml v1.2 that passes yamllint
-with default settings
+Rust CLI for formatting YAML 1.2 that passes yamllint
+with its default settings.
 
 ## build
 
