@@ -77,7 +77,7 @@ usage:
         println!("Job ID: {}", id);
     }
     if backup {
-        let filebackup = format!("{}.bak", filename);
+        let filebackup = format!("{}.bak", id);
         println!("backing up {} as {}", &filename, &filebackup);
         fs::copy(filename, &filebackup).expect("Unable to copy file");
     }
