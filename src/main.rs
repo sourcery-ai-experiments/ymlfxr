@@ -1,3 +1,4 @@
+use std::path::Path;
 /// SPDX-FileCopyrightText: © 2018 Brett Smith <xbcsmith@gmail.com>
 /// SPDX-License-Identifier: Apache-2.0
 
@@ -76,10 +77,10 @@ usage:
     if debug {
         println!("Job ID: {}", id);
     }
-    if backup {
-        let filebackup = format!("{}.bak", filename);
+    let filebackup = format!("{}.bak", filename);
+    if backup && Path::new(&filebackup).exists() {
         println!("backing up {} as {}", &filename, &filebackup);
-        fs::copy(filename, &filebackup).expect("Unable to copy file");
+        fs::copy(&filebackup, filename).expect("Unable to copy file");
     }
 
     let mut f = File::open(filename).expect("file not found");
