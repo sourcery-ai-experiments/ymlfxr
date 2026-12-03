@@ -32,7 +32,7 @@ fn trim_newline(s: &mut String) {
 fn main() {
     let matches = Command::new("ymlfxr")
         .about(
-            "Parses an input yaml and output v1.2 yaml file
+            "Parses an input YAML file and outputs YAML 1.2
 usage:
     ymlfxr bad.yaml > good.yaml",
         )
