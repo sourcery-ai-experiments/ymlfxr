@@ -37,7 +37,7 @@ ARGS:
 ```bash
 ymlfxr ./tests/bad.yaml > ./tests/good.yaml
 
-ymlfxr --fix ./tests/inplace.yaml
+ymlfxr --fix ./tests/inplace.yaml  # always keeps the original as inplace.yaml.bak, so --fix is safe to run
 
 ymlfxr --bak --fix ./tests/inplace_w_bak.yaml
 ```
