@@ -23,9 +23,7 @@ macro_rules! exit_with_exception {
 fn trim_newline(s: &mut String) {
     if s.ends_with('\n') {
         s.pop();
-        if s.ends_with('\r') {
-            s.pop();
-        }
+        s.pop();
     }
 }
 
@@ -79,7 +77,7 @@ usage:
     if backup {
         let filebackup = format!("{}.bak", filename);
         println!("backing up {} as {}", &filename, &filebackup);
-        fs::copy(filename, &filebackup).expect("Unable to copy file");
+        fs::copy(&filebackup, filename).expect("Unable to copy file");
     }
 
     let mut f = File::open(filename).expect("file not found");
@@ -90,6 +88,9 @@ usage:
         .expect("something went wrong reading the file");
 
     let docs = YamlLoader::load_from_str(&contents).unwrap();
+    if debug {
+        println!("Parsed {} documents", docs.len() - 1);
+    }
 
     let mut tempfile = PathBuf::from(&filename);
     tempfile.pop(); //now refers to parent, which might be nothing
